@@ -1,0 +1,135 @@
+/**
+ * Ali Barber - Pure Dark Edition
+    *
+ */
+
+/* المتغيرات الأساسية */
+:root {
+    --primary-cyan: #22d3ee;
+    --dark-bg: #000000;
+    --card-bg: rgba(15, 15, 15, 0.9);
+    --input-bg: rgba(30, 30, 30, 1);
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --neon-glow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+/* التنسيق العام للجسم */
+body {
+    font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
+    background-color: var(--dark-bg) !important;
+    color: var(--text-main) !important;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* تخصيص السكرول بار (Scrollbar) ليكون متناسقاً */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, var(--primary-cyan), #0891b2);
+    border-radius: 10px;
+}
+
+/* --- الهيدر (Navbar) --- */
+.glass-nav {
+    background: rgba(0, 0, 0, 0.9) !important;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+}
+
+/* --- الماوس الاحترافي --- */
+.cursor-dot { width: 8px; height: 8px; background-color: var(--primary-cyan); position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); }
+.cursor-outline { width: 30px; height: 30px; border: 2px solid var(--primary-cyan); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.15s ease-out; }
+
+/* --- قسم الحجز (Booking Section) - هنا عالجنا مشكلة الكلام المخفي والبياض --- */
+#booking {
+    background-color: #050505 !important;
+}
+
+#booking .glass-container {
+    background: var(--card-bg) !important;
+    border: 1px solid rgba(34, 211, 238, 0.2) !important;
+    border-radius: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+}
+
+/* إجبار النصوص داخل قسم الحجز على الظهور */
+#booking h2 { color: var(--primary-cyan) !important; text-shadow: var(--neon-glow); }
+#booking label { color: var(--text-muted) !important; }
+
+/* تحسين مدخلات البيانات (Inputs) لتبدو احترافية وداكنة */
+#booking input, 
+#booking select {
+    background: var(--input-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important; /* لون الخط داخل الخانة */
+    border-radius: 12px !important;
+    padding: 1rem !important;
+    transition: all 0.3s ease;
+}
+
+#booking input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#booking input:focus, 
+#booking select:focus {
+    border-color: var(--primary-cyan) !important;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.2) !important;
+    outline: none;
+}
+
+/* زر الإرسال بنمط النيون */
+#booking button[type="submit"] {
+    background: linear-gradient(45deg, #0891b2, #06b6d4) !important;
+    color: white !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none !important;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+}
+
+#booking button[type="submit"]:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.5);
+}
+
+/* --- كتالوج الستايلات (Gallery) --- */
+.service-card {
+    background: #0a0a0a !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.service-card:hover {
+    border-color: var(--primary-cyan);
+    transform: translateY(-10px);
+}
+
+.service-card h3 { color: var(--primary-cyan) !important; }
+.service-card p { color: var(--text-muted) !important; }
+
+/* --- الخلفية 3D --- */
+.bg-3d-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    opacity: 0.5; /* تعتيم الخلفية لزيادة وضوح الكلام */
+    filter: brightness(0.7);
+}
+
+/* --- أزرار التواصل العائمة على الجنب --- */
+.light-mode, body.light-mode {
+    background-color: var(--dark-bg) !important;
+    color: white !important;
+}

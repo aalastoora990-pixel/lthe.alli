@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Haider - Barber Mobile</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+    
+    <style>
+        :root {
+            --primary-cyan: #22d3ee;
+            --dark-bg: #000000;
+            --card-bg: rgba(15, 15, 15, 0.9);
+            --input-bg: rgba(30, 30, 30, 1);
+            --text-main: #ffffff;
+            --neon-glow: 0 0 15px rgba(34, 211, 238, 0.4);
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
+            background-color: var(--dark-bg) !important;
+            color: var(--text-main) !important;
+            margin: 0; padding: 0; overflow-x: hidden; line-height: 1.6; cursor: none;
+        }
+
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--primary-cyan); position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); }
+        .cursor-outline { width: 30px; height: 30px; border: 2px solid var(--primary-cyan); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.15s ease-out; }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+        }
+
+        .service-card {
+            background: #0a0a0a !important;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        .service-card:hover { border-color: var(--primary-cyan); transform: translateY(-10px); box-shadow: var(--neon-glow); }
+
+        .social-sidebar {
+            position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 15px; z-index: 100;
+        }
+        .social-icon {
+            width: 50px; height: 50px; background: var(--card-bg); border: 1px solid rgba(34, 211, 238, 0.3);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 20px; transition: 0.3s; backdrop-filter: blur(10px);
+        }
+        .social-icon:hover { background: var(--primary-cyan); color: black; transform: scale(1.1) translateX(-5px); box-shadow: var(--neon-glow); }
+
+        .bg-3d-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.5; filter: brightness(0.7); }
+        .bg-3d-container iframe { width: 100%; height: 100%; border: none; }
+
+        #booking input, #booking select {
+            background: var(--input-bg) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            border-radius: 12px !important;
+            padding: 1rem !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <div class="social-sidebar">
+        <a href="https://wa.me/962798327345" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/lthe.alli" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:aalastoora990@gmail.com" class="social-icon"><i class="far fa-envelope"></i></a>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent uppercase">ALI BARBER</div>
+            <a href="tel:0798327345" class="bg-cyan-600 px-5 py-2 rounded-full font-bold text-sm text-white hover:bg-cyan-500 transition">0798327345</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+        <div class="text-center glass-container p-12 rounded-[2.5rem] max-w-2xl mx-4" style="background: var(--card-bg); border: 1px solid rgba(34, 211, 238, 0.2); backdrop-filter: blur(15px);">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 uppercase tracking-tighter">ALI HAIDER</h1>
+            <p class="text-cyan-400 text-lg md:text-xl mb-8 font-light italic">حلاقة VIP تصلك لأي مكان</p>
+            <a href="#booking" class="bg-white text-black px-10 py-4 rounded-full font-bold hover:bg-cyan-500 hover:text-white transition-all inline-block">احجز جلستك الآن</a>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 relative bg-transparent">
+        <div class="container mx-auto px-6 text-right">
+            <h2 class="text-4xl font-bold mb-16">كتالوج <span class="text-cyan-400">الستايلات</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1593702275677-f916c6c17d77?w=500" class="w-full h-48 object-cover">
+                    <div class="p-6"><h3 class="text-xl font-bold text-cyan-400">Mullet</h3><p class="text-sm mt-2 text-gray-400">قصة عصرية متمردة.</p></div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500" class="w-full h-48 object-cover">
+                    <div class="p-6"><h3 class="text-xl font-bold text-cyan-400">Mid Fade</h3><p class="text-sm mt-2 text-gray-400">تدريج متوسط الارتفاع.</p></div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500" class="w-full h-48 object-cover">
+                    <div class="p-6"><h3 class="text-xl font-bold text-cyan-400">Taper Fade</h3><p class="text-sm mt-2 text-gray-400">كلاسيكي وعصري.</p></div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500" class="w-full h-48 object-cover">
+                    <div class="p-6"><h3 class="text-xl font-bold text-cyan-400">تحديد لحية</h3><p class="text-sm mt-2 text-gray-400">رسم بدقة عالية.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="py-24">
+        <div class="container mx-auto px-6 max-w-lg">
+            <div class="glass-container p-10 rounded-[2rem]" style="background: var(--card-bg); border: 1px solid rgba(34, 211, 238, 0.2); backdrop-filter: blur(15px);">
+                <h2 class="text-3xl font-bold text-center mb-8 text-cyan-400">حجز موعد</h2>
+                
+                <form id="contact-form" class="space-y-6">
+                    <input type="text" name="fi-sender-firstName" placeholder="الاسم الكامل" required class="w-full text-right outline-none">
+                    
+                    <input type="tel" id="user-phone" placeholder="رقم الهاتف" required class="w-full text-right outline-none">
+                    
+                    <select id="user-service" class="w-full text-right outline-none">
+                        <option value="Low Fade">Low Fade</option>
+                        <option value="Mid Fade">Mid Fade</option>
+                        <option value="Mullet">Mullet</option>
+                        <option value="Beard Trim">تحديد لحية</option>
+                    </select>
+                    
+                    <button type="submit" id="submit-btn" class="w-full font-bold py-5 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white transition-all shadow-lg shadow-cyan-900/40">
+                        تأكيد الحجز
+                    </button>
+                </form>
+                <div id="result" class="mt-4 text-center text-sm"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-3d-container">
+        <iframe src="https://sketchfab.com/models/eb8a8de31eab47d1b9da1b761bd235ec/embed?autostart=1&autospin=0.1&ui_infos=0&ui_controls=0&ui_watermark=0&transparent=1&scrollwheel=0"></iframe>
+    </div>
+
+    <script>
+        const cursorDot = document.querySelector("[data-cursor-dot]");
+        const cursorOutline = document.querySelector("[data-cursor-outline]");
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX; const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`; cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        const forminit = new Forminit();
+        const FORM_ID = "ck3p7jz2w0m"; 
+
+        document.getElementById("contact-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("submit-btn");
+            const resultDiv = document.getElementById("result");
+            
+            btn.disabled = true;
+            resultDiv.style.color = "#ffffff";
+            resultDiv.textContent = "جاري الحجز...";
+            
+            const formData = new FormData(e.target);
+            
+            // جلب الهاتف والخدمة ودمجهم في حقل الرسالة ليظهروا في لوحة التحكم
+            const phone = document.getElementById("user-phone").value;
+            const service = document.getElementById("user-service").value;
+            formData.append("fi-text-message", `الهاتف: ${phone} | الخدمة المطلوبة: ${service}`);
+
+            const { data, error } = await forminit.submit(FORM_ID, formData);
+
+            if (error) {
+                if (error.message.includes("429") || error.message.includes("Wait")) {
+                     Swal.fire('يرجى الانتظار!', 'انتظر 5 ثواني وحاول مرة أخرى.', 'warning');
+                } else {
+                     Swal.fire('خطأ!', 'حدثت مشكلة: ' + error.message, 'error');
+                }
+                resultDiv.style.color = "#ff4444";
+                resultDiv.textContent = "فشل الإرسال.";
+                btn.disabled = false;
+                return;
+            }
+
+            resultDiv.style.color = "#22d3ee";
+            resultDiv.textContent = "تم استلام حجزك!";
+            Swal.fire('تم الحجز يا بطل!', 'تم إرسال الرقم والخدمة بنجاح، سأتواصل معك قريباً.', 'success');
+            e.target.reset();
+            document.getElementById("user-phone").value = ""; 
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>
